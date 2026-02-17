@@ -201,7 +201,7 @@ def kb_main_bottom():
     # Pastdagi universal tugmalar
     return ReplyKeyboardMarkup(
         keyboard=[
-            [KeyboardButton(text="👨‍🏫 O‘qituvchi"), KeyboardButton(text="👨‍🎓 Talaba")],
+            [KeyboardButton(text="🔵 O‘QITUVCHI 🔵"), KeyboardButton(text="🔴 TALABA 🔴")],
             [KeyboardButton(text="👨‍💻 Dasturchi")]
         ],
         resize_keyboard=True,
@@ -268,13 +268,13 @@ async def dev_btn(m: Message):
     await m.answer("👨‍💻 Dasturchi: https://t.me/LOGO_55")
 
 
-@router.message(F.text == "👨‍🏫 O‘qituvchi")
+@router.message(F.text == "🔵 O‘QITUVCHI 🔵")
 async def teacher_btn(m: Message, state: FSMContext):
     await state.clear()
     await m.answer("👨‍🏫 O‘qituvchi menyusi:", reply_markup=kb_teacher_menu())
 
 
-@router.message(F.text == "👨‍🎓 Talaba")
+@router.message(F.text == "🔴 TALABA 🔴")
 async def student_btn(m: Message, state: FSMContext):
     await state.clear()
     await state.set_state(StudentFlow.code)
